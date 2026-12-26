@@ -20,6 +20,8 @@ const required = [
   "SSO is on the roadmap",
   "its tip can be sealed to S3 Object Lock when the incident is resolved",
   "It can contain threats through the tools you already run",
+  "Know when the AI is wrong",
+  "The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.",
 ];
 for (const claim of required) test(`says: ${claim}`, () => assert.ok(copy.includes(claim)));
 
@@ -31,18 +33,38 @@ const refused = {
   "a seat limit": /\d+ (analyst )?seats/i,
   "SSO as available": /SSO (included|available|and MFA)|MFA (and|,|&) SSO/i,
   "every action sealed": /every action (is )?sealed|tamper-proof|immutable/i,
+  "a load test nobody ran": /load[- ]?tested/i,
+  "what other vendors' tools do": /most (ai )?(security )?(tools|vendors|products)/i,
   "status as health": /operational|uptime|\d+(\.\d+)?%/i,
 };
 for (const [name, pattern] of Object.entries(refused))
   for (const page of ["index.html", "status.html"])
     test(`${page} does not claim: ${name}`, () => assert.doesNotMatch(text(read(page)), pattern));
 
-test("the action board lists as many actions as it counts", () => {
-  const board = index.slice(index.indexOf('class="split"'));
-  const halves = board.split('class="num"').slice(1, 3);
-  const counts = halves.map((h) => [Number(h.match(/>(\d+)</)[1]), h.slice(0, h.indexOf("</ul>")).match(/<li>/g).length]);
-  for (const [said, listed] of counts) assert.equal(listed, said);
-  assert.equal(counts[0][0] + counts[1][0], 25);
+// Which side each action belongs on, read from couldEverBeAutonomous() in
+// backend/soar/engine/action.consequence.ts at DomeSOC e996dd174ef5445e358ae94bb409bc344cd0dcb6.
+const canRunAlone = {
+  "Notify": "notify", "Block IP": "block_ip", "Block sender": "block_sender", "Quarantine file": "quarantine_file",
+  "Disable account": "disable_account", "Revoke session": "revoke_session", "Force MFA": "force_mfa",
+  "Snapshot host": "snapshot_host", "Collect memory dump": "collect_memory_dump", "Submit to sandbox": "submit_to_sandbox",
+  "Enrich file hash": "enrich_file_hash", "Jira ticket": "create_jira_ticket", "ServiceNow ticket": "create_servicenow_ticket",
+  "PagerDuty": "send_to_pagerduty", "Teams": "send_to_teams",
+};
+const alwaysWaits = {
+  "Isolate host": "isolate_host", "Segment network": "network_segment_isolation", "Block domain": "block_domain",
+  "Block URL": "block_url", "DNS sinkhole": "dns_sinkhole", "Kill process": "kill_process", "Reset password": "reset_password",
+  "Remove from group": "remove_group_membership", "Revoke cloud credentials": "revoke_cloud_credentials",
+  "Disable cloud instance": "disable_cloud_instance",
+};
+test("the action board puts every action on the side the code puts it", () => {
+  const halves = index.slice(index.indexOf('class="split"')).split('class="num"').slice(1, 3);
+  [canRunAlone, alwaysWaits].forEach((side, i) => {
+    const listed = [...halves[i].slice(0, halves[i].indexOf("</ul>")).matchAll(/<li>([^<]+)</g)].map((m) => m[1]);
+    assert.deepEqual(listed.toSorted(), Object.keys(side).toSorted());
+    assert.equal(Number(halves[i].match(/>(\d+)</)[1]), listed.length);
+  });
+  assert.match(halves[0], /can run on their own/);
+  assert.match(halves[1], /always wait for a person/);
 });
 
 test("every example is labelled", () => assert.equal(copy.match(/Example (assessment|figures), not customer data\./g)?.length, 2));
