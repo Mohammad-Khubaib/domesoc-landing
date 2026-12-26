@@ -49,8 +49,8 @@ footer a:hover { color: #64748B; }
   <div id="banner" class="status-banner all-good">
     <div id="banner-dot" class="status-dot-lg" style="background:#22C55E"></div>
     <div>
-      <div id="banner-title" class="status-title" style="color:#22C55E">All Systems Operational</div>
-      <div style="font-size:13px;color:#64748B;margin-top:2px;">All DomeSOC services are running normally</div>
+      <div id="banner-title" class="status-title" style="color:#22C55E">Checking services…</div>
+      <div style="font-size:13px;color:#64748B;margin-top:2px;">This page checks whether each service can be reached, not whether it is healthy.</div>
     </div>
   </div>
 
@@ -83,17 +83,13 @@ footer a:hover { color: #64748B; }
       </div>
       <div class="service-status" id="landing-status">
         <div class="dot dot-green"></div>
-        <span style="color:#22C55E">Operational</span>
+        <span style="color:#22C55E">Reachable</span>
       </div>
     </div>
   </div>
 
   <div class="updated" id="updated">Last checked: --</div>
 
-  <div class="section-title">Incident History</div>
-  <div style="background:#0F1923;border:1px solid #1A2535;border-radius:10px;padding:20px 24px;font-size:13px;color:#334155;text-align:center;">
-    No incidents reported in the last 90 days.
-  </div>
 </div>
 
 <footer>
@@ -109,10 +105,10 @@ async function checkService(url, statusId) {
   const el = document.getElementById(statusId);
   try {
     const res = await fetch(url, { method: 'GET', mode: 'no-cors', cache: 'no-cache' });
-    el.innerHTML = '<div class="dot dot-green"></div><span style="color:#22C55E">Operational</span>';
+    el.innerHTML = '<div class="dot dot-green"></div><span style="color:#22C55E">Reachable</span>';
     return true;
   } catch {
-    el.innerHTML = '<div class="dot dot-red"></div><span style="color:#EF4444">Down</span>';
+    el.innerHTML = '<div class="dot dot-red"></div><span style="color:#EF4444">Not reachable</span>';
     return false;
   }
 }
@@ -130,12 +126,12 @@ async function checkAll() {
     banner.className = 'status-banner all-good';
     bannerDot.style.background = '#22C55E';
     bannerTitle.style.color = '#22C55E';
-    bannerTitle.textContent = 'All Systems Operational';
+    bannerTitle.textContent = 'All services reachable';
   } else {
     banner.className = 'status-banner degraded';
     bannerDot.style.background = '#EAB308';
     bannerTitle.style.color = '#EAB308';
-    bannerTitle.textContent = 'Some Systems Degraded';
+    bannerTitle.textContent = 'Some services not reachable';
   }
   document.getElementById('updated').textContent = 'Last checked: ' + new Date().toLocaleTimeString();
 }
