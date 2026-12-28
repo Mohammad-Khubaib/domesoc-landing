@@ -3,8 +3,9 @@
   color-scheme:dark;
   --small:14px; --body:16px; --lead:20px; --title:clamp(28px,3.4vw,40px); --display:clamp(38px,6.4vw,80px);
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
-  --ground:#1d3036; --panel:#263c43; --text:#d9e0df; --muted:#a9b8b9; --rule:#41585f;
-  --accent:#f2a08c;      /* one per screen: the thing to look at */
+  --ground:#0e1524; --panel:#182338; --text:#dbe3ef; --muted:#a6b3c8; --rule:#35435d;
+  --accent:#84c5e6;      /* one per screen: the thing to look at */
+  --flag:#2b4c68;        /* only behind a claim the evidence does not support */
   --serif:Newsreader,Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
   --edge:max(20px,calc((100% - 1160px)/2));
 }
@@ -47,13 +48,18 @@ ul,ol{list-style:none;padding:0}
 .panel{background:var(--panel);border-radius:4px;padding:clamp(24px,3.4vw,48px)}
 .report blockquote{font:400 clamp(22px,2.9vw,36px)/1.45 var(--serif);max-width:30em}
 mark{background:none;color:inherit}
-mark.no{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+mark.no{background:var(--flag);padding:.06em .2em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .report sup{font:400 var(--small)/1 var(--sans);margin-left:3px;color:var(--muted)}
 .alert{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-bottom:var(--s2)}
 .alert span{color:var(--muted)}
 .basis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s4);margin-top:var(--s4);color:var(--muted)}
-.basis h2{font:700 var(--body)/1.6 var(--sans);letter-spacing:0;color:var(--text);margin-bottom:var(--s1)}
+.basis h2,.held h2{font:700 var(--body)/1.6 var(--sans);letter-spacing:0;color:var(--text);margin-bottom:var(--s1)}
 .basis li{padding:4px 0}
+.report strong{color:var(--text)}
+.also{margin-top:var(--s3);max-width:44em;color:var(--muted)}
+.held{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule);color:var(--muted)}
+.held dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2) var(--s4)}
+.held dt{color:var(--text)}
 .report ol li{display:grid;grid-template-columns:24px minmax(0,1fr)}
 .panel .note{margin-top:var(--s3)}
 
@@ -106,7 +112,7 @@ mark.no{color:var(--accent);text-decoration:underline;text-decoration-thickness:
 @media(max-width:860px){
   .band{padding-block:var(--s5)}
   .hero{padding-block:var(--s3) var(--s4)}
-  .basis,.pair,.split,.prices{grid-template-columns:minmax(0,1fr)}
+  .basis,.held dl,.pair,.split,.prices{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
   .rows>div{grid-template-columns:minmax(0,1fr)}

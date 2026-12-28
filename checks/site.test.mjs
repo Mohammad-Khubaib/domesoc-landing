@@ -82,8 +82,18 @@ test("the action board puts every action on the side the code puts it", () => {
 });
 
 // The investigation on the first screen is real, from the lab tenant, with names replaced. It is never written by hand.
-const labLabel = "Lab example: a real investigation, with names, addresses and paths replaced. Not customer data.";
+const labLabel = "Lab example: a real investigation of a test event in our own lab, with one path and one tool name replaced. Not customer data.";
 test("the investigation on the first screen is a labelled lab example", () => assert.ok(copy.includes(labLabel)));
+test("the lab example's quoted words are unchanged", () => {
+  const said = text(index.replace(/<sup>\d<\/sup>/g, "").replace(/<\/?mark[^>]*>/g, ""));
+  for (const words of [
+    "Windows Defender tampering (T1562.001) — an exclusion added for the [tunneling tool] path, positioned at the Defense Evasion kill-chain stage on a host also showing correlated malware detections.",
+    "No external threat-intel was queryable (no source IP or hash), and no execution evidence links a specific actor to the change.",
+    "no confirmed lateral movement, destructive malware, or active exfiltration",
+    "no actor account is causally linked to the exclusion change",
+    "no process or command line tied to the tampering event was captured",
+  ]) assert.ok(said.includes(words), words);
+});
 test("no placeholder is left on the page", () => assert.doesNotMatch(index, /placeholder/i));
 test("example figures are labelled", () => assert.ok(copy.includes("Example figures, not customer data.")));
 

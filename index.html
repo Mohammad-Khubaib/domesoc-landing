@@ -34,14 +34,21 @@
 
 <section class="band" aria-label="Lab example">
   <div class="panel report">
-    <p class="alert"><b>PLACEHOLDER alert name</b><span>PLACEHOLDER source, severity and account</span></p>
-    <blockquote>PLACEHOLDER assessment, in the AI's own words, with <mark>a claim the evidence supports</mark><sup>1</sup> and <mark class="no">a claim it could not support</mark><sup>2</sup>.</blockquote>
+    <p class="alert"><b>Defender tampering</b><span>Splunk (Windows event log)</span><span>Severity 5 of 5</span><span>No account captured on the event</span></p>
+    <blockquote>"Windows Defender tampering (<mark>T1562.001</mark><sup>1</sup>) — an exclusion added for the [tunneling tool] path, <mark class="no">positioned at the Defense Evasion kill-chain stage</mark><sup>2</sup> on a host also showing correlated malware detections."</blockquote>
+    <p class="also">The AI also stated: "No external threat-intel was queryable (no source IP or hash), and no execution evidence links a specific actor to the change."</p>
     <div class="basis">
-      <div><h2>Evidence gathered</h2><ul><li>PLACEHOLDER evidence item</li><li>PLACEHOLDER evidence item</li><li>PLACEHOLDER evidence item</li></ul></div>
-      <div><h2>Claims checked</h2><ol><li><b>1</b><span>Grounded. PLACEHOLDER reason.</span></li><li><b>2</b><span>Unsupported. PLACEHOLDER reason.</span></li></ol></div>
-      <div><h2>Verdict</h2><p>PLACEHOLDER recommendation, and what happened next.</p></div>
+      <div><h2>Evidence gathered</h2><ul><li>Defender exclusion added, Windows EventID 5007 (Splunk)</li><li>No change-approval record on file (authorization records)</li><li>10 correlated detections on the host in the last hour (DomeSOC correlation)</li></ul></div>
+      <div><h2>Claims checked</h2><ol><li><b>1</b><span>Grounded. The technique is in the detection's own record.</span></li><li><b>2</b><span><strong>Unsupported.</strong> No trusted structured evidence of a kill-chain progression.</span></li></ol></div>
+      <div><h2>Verdict</h2><p>Open an incident, notify, snapshot the host and open a ticket. The lab runs in Supervised mode, so this waited for a person. The approval was still pending when this was copied.</p></div>
     </div>
-    <p class="note">PLACEHOLDER label. A real lab investigation goes here.</p>
+    <div class="held"><h2>Held back by the AI, with its reasons</h2>
+      <dl>
+        <div><dt>Isolate host</dt><dd>"no confirmed lateral movement, destructive malware, or active exfiltration"</dd></div>
+        <div><dt>Disable account</dt><dd>"no actor account is causally linked to the exclusion change"</dd></div>
+        <div><dt>Kill process</dt><dd>"no process or command line tied to the tampering event was captured"</dd></div>
+      </dl></div>
+    <p class="note">Lab example: a real investigation of a test event in our own lab, with one path and one tool name replaced. Not customer data.</p>
   </div>
 </section>
 
