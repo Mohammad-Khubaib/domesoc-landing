@@ -25,8 +25,6 @@ const required = [
   "$400 a month minimum that covers the first 50",
   "$7 an investigation",
   "2,000 prepaid for the year, $14,000",
-  "One event is one investigation",
-  "You pay only where the AI ran.",
   "Larger volumes: talk to us.",
   "Unlimited users",
   "Know when the AI is wrong",
@@ -47,14 +45,18 @@ const refused = {
   "the old plan tiers": /\$1,000\b|\$2,500\b|\$15,000\b|detections a month/i,
   // Alerts under the severity threshold get no specialist investigation, and this page says so.
   "every alert investigated": /investigates every alert|every alert is/i,
+  // Each of these returns to the page with the change that makes it true.
+  "no limits": /nothing (ever )?stops at a limit|never (stops|dropped)/i,
+  "one charge per event": /one event is one investigation|repeats are free/i,
+  "a charge only where the AI ran": /pay only where the AI ran/i,
+  "every mode for everyone": /all three modes|one feature set/i,
   "status as health": /operational|uptime|\d+(\.\d+)?%/i,
 };
 for (const [name, pattern] of Object.entries(refused))
   for (const page of ["index.html", "status.html"])
     test(`${page} does not claim: ${name}`, () => assert.doesNotMatch(text(read(page)), pattern));
 
-// Which side each action belongs on, read from couldEverBeAutonomous() in
-// backend/soar/engine/action.consequence.ts at DomeSOC e996dd174ef5445e358ae94bb409bc344cd0dcb6.
+// Which side each action belongs on, read from the product's own rule at e996dd174ef5445e358ae94bb409bc344cd0dcb6.
 const canRunAlone = {
   "Notify": "notify", "Block IP": "block_ip", "Block sender": "block_sender", "Quarantine file": "quarantine_file",
   "Disable account": "disable_account", "Revoke session": "revoke_session", "Force MFA": "force_mfa",
