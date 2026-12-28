@@ -3,8 +3,8 @@
   color-scheme:dark;
   --small:14px; --body:16px; --lead:20px; --title:clamp(28px,3.4vw,40px); --display:clamp(38px,6.4vw,80px);
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
-  --ground:#1d3036; --panel:#263c43; --text:#d9e0df; --muted:#a9b8b9; --rule:#41585f;
-  --accent:#f2a08c;      /* one per screen: the thing to look at */
+  --ground:#0e1524; --panel:#182338; --text:#dbe3ef; --muted:#a6b3c8; --rule:#35435d;
+  --accent:#84c5e6;      /* one per screen: the thing to look at */
   --serif:Newsreader,Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
   --edge:max(20px,calc((100% - 1160px)/2));
 }
