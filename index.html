@@ -13,148 +13,178 @@
 <meta property="og:image" content="https://domesoc.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;700&display=swap">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="/">DomeSOC</a>
-  <nav aria-label="Main"><a href="#claims">Claims</a><a href="#how">How it works</a><a href="#control">Control</a><a href="#plans">Pricing</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#control">Control</a><a href="#integrations">Integrations</a><a href="#plans">Pricing</a></nav>
+  <a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply<span class="wide-only"> as design partner</span></a>
 </header>
 
 <main id="main">
 <section class="band hero">
   <h1>An AI security analyst that shows its work.</h1>
   <p class="lead">DomeSOC investigates alerts from the tools you already run, shows the evidence behind each verdict, and acts only where you allow it.</p>
-  <p class="act"><a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner</a><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC">founder@domesoc.com</a></p>
 </section>
 
-<section class="band" aria-label="Lab example">
-  <div class="panel report">
-    <p class="alert"><b>Defender tampering</b><span>Splunk (Windows event log)</span><span>Severity 5 of 5</span><span>No account captured on the event</span></p>
-    <blockquote>"Windows Defender tampering (<mark>T1562.001</mark><sup>1</sup>) — an exclusion added for the [tunneling tool] path, <mark class="no">positioned at the Defense Evasion kill-chain stage</mark><sup>2</sup> on a host also showing correlated malware detections."</blockquote>
-    <p class="also">The AI also stated: "No external threat-intel was queryable (no source IP or hash), and no execution evidence links a specific actor to the change."</p>
-    <div class="basis">
-      <div><h2>Evidence gathered</h2><ul><li>Defender exclusion added, Windows EventID 5007 (Splunk)</li><li>No change-approval record on file (authorization records)</li><li>10 correlated detections on the host in the last hour (DomeSOC correlation)</li></ul></div>
-      <div><h2>Claims checked</h2><ol><li><b>1</b><span>Grounded. The technique is in the detection's own record.</span></li><li><b>2</b><span><strong>Unsupported.</strong> No trusted structured evidence of a kill-chain progression.</span></li></ol></div>
-      <div><h2>Verdict</h2><p>Open an incident, notify, snapshot the host and open a ticket. The lab runs in Supervised mode, so this waited for a person. The approval was still pending when this was copied.</p></div>
+<section class="band screen-band" aria-label="Lab example">
+  <div class="screen">
+    <div class="screen-top">
+      <div><h2>Defender tampering</h2><p>Splunk (Windows event log)</p></div>
+      <p class="sev"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Severity 5 of 5</p>
+      <p class="state">Waiting for a person</p>
     </div>
-    <div class="held"><h2>Held back by the AI, with its reasons</h2>
+    <div class="screen-main">
+      <div class="say">
+        <h3>What the AI concluded</h3>
+        <blockquote>"Windows Defender tampering (<mark>T1562.001</mark>) — an exclusion added for the [tunneling tool] path, <mark class="no">positioned at the Defense Evasion kill-chain stage</mark> on a host also showing correlated malware detections."</blockquote>
+        <ul class="claims">
+          <li><b class="tag ok">Grounded</b><span><q>T1562.001</q> The technique is in the detection's own record.</span></li>
+          <li><b class="tag no">Unsupported</b><span><q>Defense Evasion kill-chain stage</q> No trusted structured evidence of a kill-chain progression.</span></li>
+        </ul>
+      </div>
+      <div class="side">
+        <h3>Evidence gathered</h3>
+        <ul class="ev">
+          <li><span>Defender exclusion added, Windows EventID 5007</span><small>Splunk</small></li>
+          <li><span>No change-approval record on file</span><small>Authorization records</small></li>
+          <li><span>10 correlated detections on the host in the last hour</span><small>DomeSOC correlation</small></li>
+        </ul>
+        <h3>Recommended</h3>
+        <ul class="chips"><li>Open incident</li><li>Notify</li><li>Snapshot host</li><li>Open ticket</li></ul>
+      </div>
+    </div>
+    <div class="held">
+      <h3>Held back by the AI, with its reasons</h3>
       <dl>
-        <div><dt>Isolate host</dt><dd>"no confirmed lateral movement, destructive malware, or active exfiltration"</dd></div>
-        <div><dt>Disable account</dt><dd>"no actor account is causally linked to the exclusion change"</dd></div>
-        <div><dt>Kill process</dt><dd>"no process or command line tied to the tampering event was captured"</dd></div>
-      </dl></div>
-    <p class="note">Lab example: a real investigation of a test event in our own lab, with one path and one tool name replaced. Not customer data.</p>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Isolate host</dt><dd>"no confirmed lateral movement, destructive malware, or active exfiltration"</dd></div>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Disable account</dt><dd>"no actor account is causally linked to the exclusion change"</dd></div>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Kill process</dt><dd>"no process or command line tied to the tampering event was captured"</dd></div>
+      </dl>
+    </div>
   </div>
+  <p class="note">Lab example: a real investigation of a test event in our own lab, with one path and one tool name replaced. Not customer data.</p>
+</section>
+
+<section class="band raised" id="how">
+  <h2>From alert to response in four stages</h2>
+  <p class="lead">Three specialists investigate in parallel while a skeptic argues the harmless explanation.</p>
+  <ol class="flow">
+    <li class="stage">
+      <h3>Investigate</h3>
+      <ul class="nodes">
+        <li><b>Threat Hunter</b>Known techniques</li>
+        <li><b>Intel Analyst</b>Reputation</li>
+        <li><b>Forensics</b>Blast radius</li>
+        <li><b>Skeptic</b>The harmless case</li>
+      </ul>
+      <p>Runs at or above your severity threshold. The default threshold is severity 3.</p>
+    </li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 50C50 50 30 200 80 200M0 150C40 150 40 200 80 200M0 250C40 250 40 200 80 200M0 350C50 350 30 200 80 200"/></svg></li>
+    <li class="stage one"><h3>Decide</h3><p class="node"><b>Advisor</b>Weighs all four and makes one recommendation</p></li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 200H80"/></svg></li>
+    <li class="stage one"><h3>Check</h3><p class="node lit"><b>Evidence gate</b>Flags unsupported claims before you see the decision</p></li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 200H80"/></svg></li>
+    <li class="stage one"><h3>Respond</h3><p class="node"><b>Your tools</b>It can contain threats through the tools you already run</p></li>
+  </ol>
 </section>
 
 <section class="band" id="claims">
-  <h2>Know when the AI is wrong</h2>
-  <p class="lead">An independent gate reads the claims from each investigation agent and the decision advisor, and checks them against the detection's evidence. The analyst sees how each one came out.</p>
-  <dl class="rows">
-    <div><dt>Grounded</dt><dd>The evidence on the detection supports it.</dd></div>
-    <div><dt>Unsupported</dt><dd>Nothing in the evidence backs it. It stays visible, with a flag.</dd></div>
-    <div><dt>Contradicted</dt><dd>The evidence says otherwise.</dd></div>
-    <div><dt>Not checkable</dt><dd>The gate found nothing it could test, and records that instead of passing it.</dd></div>
-  </dl>
-  <p class="lead">Every flagged claim is recorded per component, so we can measure how often the AI over-reaches. Honest rebuttals such as "no evidence of beaconing" are recognized as rebuttals, not penalized.</p>
+  <h2>The AI's claims are checked against the evidence</h2>
+  <p class="lead">A separate gate reads the agents' and the advisor's claims, and shows you how each one came out.</p>
+  <figure>
+    <figcaption>Know when the AI is wrong</figcaption>
+    <ul class="states">
+      <li><div class="duo"><span class="solid">Claim</span><i>=</i><span class="solid">Evidence</span></div><b>Grounded</b>The evidence supports it.</li>
+      <li><div class="duo"><span class="tint">Claim</span><i></i><span class="gap">Evidence</span></div><b>Unsupported</b>Nothing backs it. It stays visible, flagged.</li>
+      <li><div class="duo"><span class="tint">Claim</span><i>≠</i><span class="solid">Evidence</span></div><b>Contradicted</b>The evidence says otherwise.</li>
+      <li><div class="duo"><span class="gap">Claim</span><i>?</i><span class="gap">Evidence</span></div><b>Not checkable</b>Nothing to test, and it says so.</li>
+    </ul>
+  </figure>
 </section>
 
-<section class="band" id="how">
-  <h2>From alert to response, with someone arguing the other side</h2>
-  <dl class="rows">
-    <div><dt>Investigate</dt><dd><p>Three specialists and a skeptic work each detection at or above your severity threshold in parallel. The default threshold is severity 3.</p>
-      <ul>
-        <li><strong>Threat Hunter:</strong> matches behavior to known techniques and attack stages</li>
-        <li><strong>Intel Analyst:</strong> checks attribution and reputation against MISP, OTX and VirusTotal</li>
-        <li><strong>Forensics:</strong> works out the blast radius and which evidence to preserve first</li>
-        <li><strong>Skeptic:</strong> argues the strongest harmless explanation</li>
-      </ul></dd></div>
-    <div><dt>Decide</dt><dd>An advisor weighs all four, your organization's calibration and the attack stage. It makes one recommendation with a written rationale.</dd></div>
-    <div><dt>Check</dt><dd>The agents' and advisor's claims are checked against the evidence. Unsupported claims are flagged before the decision is shown.</dd></div>
-    <div><dt>Respond</dt><dd>On your approval, or by the policy you set, DomeSOC can act across endpoint, identity, network, email, cloud and ticketing. It can contain threats through the tools you already run.</dd></div>
-  </dl>
-</section>
-
-<section class="band" id="control">
+<section class="band raised" id="control">
   <h2>You decide what the AI may do alone</h2>
-  <p class="lead">DomeSOC has 25 response actions, and each is set to automatic, approval or off. Some never run without a person, whatever you set.</p>
+  <p class="lead">DomeSOC has 25 response actions, and each is set to automatic, approval or off. Approval is the default.</p>
   <div class="split">
-    <div>
+    <div class="card">
       <h3><span class="num">15</span>can run on their own, if you allow them</h3>
-      <ul class="names"><li>Notify</li><li>Block IP</li><li>Block sender</li><li>Quarantine file</li><li>Disable account</li><li>Revoke session</li><li>Force MFA</li><li>Snapshot host</li><li>Collect memory dump</li><li>Submit to sandbox</li><li>Enrich file hash</li><li>Jira ticket</li><li>ServiceNow ticket</li><li>PagerDuty</li><li>Teams</li></ul>
+      <ul class="chips"><li>Notify</li><li>Block IP</li><li>Block sender</li><li>Quarantine file</li><li>Disable account</li><li>Revoke session</li><li>Force MFA</li><li>Snapshot host</li><li>Collect memory dump</li><li>Submit to sandbox</li><li>Enrich file hash</li><li>Jira ticket</li><li>ServiceNow ticket</li><li>PagerDuty</li><li>Teams</li></ul>
     </div>
-    <div>
+    <div class="card">
       <h3><span class="num">10</span>always wait for a person</h3>
-      <ul class="names"><li>Isolate host</li><li>Segment network</li><li>Block domain</li><li>Block URL</li><li>DNS sinkhole</li><li>Kill process</li><li>Reset password</li><li>Remove from group</li><li>Revoke cloud credentials</li><li>Disable cloud instance</li></ul>
-    </div>
-  </div>
-  <dl class="rows">
-    <div><dt>Supervised</dt><dd>AI recommends; humans approve.</dd></div>
-    <div><dt>Autonomous</dt><dd>Contains above your confidence threshold, up to severity 3.</dd></div>
-    <div><dt>Full Autonomous</dt><dd>Fully autonomous where you allow it, with fixed safety limits. In validation with design partners.</dd></div>
-  </dl>
-</section>
-
-<section class="band">
-  <div class="pair">
-    <div>
-      <h2>It learns what's normal for you</h2>
-      <p class="lead">Threat intelligence says what attackers do in general. Your analysts' approve and dismiss decisions build a false-positive profile and entity reputation for your organization alone.</p>
-    </div>
-    <div class="sheet panel">
-      <h3>Calibration for one organization</h3>
-      <dl>
-        <div><dt>Alerts reviewed</dt><dd>38</dd></div>
-        <div><dt>Dismissed as false positives</dt><dd>11</dd></div>
-        <div><dt>Reputation of a noisy scanner</dt><dd>Weighted down</dd></div>
-      </dl>
-      <p class="note">Example figures, not customer data.</p>
+      <ul class="chips locked"><li>Isolate host</li><li>Segment network</li><li>Block domain</li><li>Block URL</li><li>DNS sinkhole</li><li>Kill process</li><li>Reset password</li><li>Remove from group</li><li>Revoke cloud credentials</li><li>Disable cloud instance</li></ul>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band pair">
+  <div>
+    <h2>It learns what's normal for you</h2>
+    <p class="lead">Your analysts' approve and dismiss decisions build a false-positive profile for your organization alone.</p>
+  </div>
+  <figure class="card">
+    <svg class="dots" viewBox="0 0 380 160" role="img" aria-label="38 alerts reviewed, 11 of them dismissed as false positives"><rect class="hot" x="2" y="2" width="30" height="30" rx="5"/><rect class="hot" x="40" y="2" width="30" height="30" rx="5"/><rect class="hot" x="78" y="2" width="30" height="30" rx="5"/><rect class="hot" x="116" y="2" width="30" height="30" rx="5"/><rect class="hot" x="154" y="2" width="30" height="30" rx="5"/><rect class="hot" x="192" y="2" width="30" height="30" rx="5"/><rect class="hot" x="230" y="2" width="30" height="30" rx="5"/><rect class="hot" x="268" y="2" width="30" height="30" rx="5"/><rect class="hot" x="306" y="2" width="30" height="30" rx="5"/><rect class="hot" x="344" y="2" width="30" height="30" rx="5"/><rect class="hot" x="2" y="42" width="30" height="30" rx="5"/><rect x="40" y="42" width="30" height="30" rx="5"/><rect x="78" y="42" width="30" height="30" rx="5"/><rect x="116" y="42" width="30" height="30" rx="5"/><rect x="154" y="42" width="30" height="30" rx="5"/><rect x="192" y="42" width="30" height="30" rx="5"/><rect x="230" y="42" width="30" height="30" rx="5"/><rect x="268" y="42" width="30" height="30" rx="5"/><rect x="306" y="42" width="30" height="30" rx="5"/><rect x="344" y="42" width="30" height="30" rx="5"/><rect x="2" y="82" width="30" height="30" rx="5"/><rect x="40" y="82" width="30" height="30" rx="5"/><rect x="78" y="82" width="30" height="30" rx="5"/><rect x="116" y="82" width="30" height="30" rx="5"/><rect x="154" y="82" width="30" height="30" rx="5"/><rect x="192" y="82" width="30" height="30" rx="5"/><rect x="230" y="82" width="30" height="30" rx="5"/><rect x="268" y="82" width="30" height="30" rx="5"/><rect x="306" y="82" width="30" height="30" rx="5"/><rect x="344" y="82" width="30" height="30" rx="5"/><rect x="2" y="122" width="30" height="30" rx="5"/><rect x="40" y="122" width="30" height="30" rx="5"/><rect x="78" y="122" width="30" height="30" rx="5"/><rect x="116" y="122" width="30" height="30" rx="5"/><rect x="154" y="122" width="30" height="30" rx="5"/><rect x="192" y="122" width="30" height="30" rx="5"/><rect x="230" y="122" width="30" height="30" rx="5"/><rect x="268" y="122" width="30" height="30" rx="5"/></svg>
+    <p class="legend"><span><b>38</b> alerts reviewed</span><span><b class="hot">11</b> dismissed as false positives</span></p>
+    <figcaption class="note">Example figures, not customer data.</figcaption>
+  </figure>
+</section>
+
+<section class="band raised">
   <h2>Built to be audited</h2>
-  <dl class="rows">
-    <div><dt>Evidence</dt><dd>Every incident's evidence is hash-chained, and its tip can be sealed to S3 Object Lock when the incident is resolved.</dd></div>
-    <div><dt>Explanations</dt><dd>Every detection the AI investigates gets a written assessment. Every action gets a plain-English reason, with the checked claims behind it.</dd></div>
-    <div><dt>Access</dt><dd>Multi-tenant isolation, role-based access and MFA. SSO is on the roadmap.</dd></div>
+  <p class="lead">Every incident's evidence is hash-chained, and its tip can be sealed to S3 Object Lock when the incident is resolved.</p>
+  <ol class="chain">
+    <li>Incident opened</li><li>Decision</li><li>Approval</li><li>Action</li><li class="seal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>S3 Object Lock</li>
+  </ol>
+  <dl class="trio">
+    <div><dt>Access</dt><dd>Unlimited users, tenant isolation, roles and MFA. SSO is on the roadmap.</dd></div>
+    <div><dt>Explanations</dt><dd>Every detection the AI investigates gets a written assessment.</dd></div>
     <div><dt>Throughput</dt><dd>The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.</dd></div>
   </dl>
 </section>
 
-<section class="band">
+<section class="band" id="integrations">
   <h2>35 integrations with the tools you already run</h2>
-  <p class="lead">Response happens where your team already works. Each one is wired to a real path, not a logo on a grid. They include:</p>
-  <ul class="names wide"><li>CrowdStrike</li><li>SentinelOne</li><li>Microsoft Defender</li><li>Okta</li><li>Entra ID</li><li>Palo Alto</li><li>Fortinet</li><li>AWS</li><li>GCP</li><li>Splunk</li><li>Microsoft Sentinel</li><li>Elastic</li><li>QRadar</li><li>Proofpoint</li><li>Mimecast</li><li>Defender for Office 365</li><li>Jira</li><li>ServiceNow</li><li>Slack</li><li>Teams</li><li>PagerDuty</li><li>OTX</li><li>VirusTotal</li><li>AbuseIPDB</li><li>MISP</li></ul>
+  <p class="lead">Response happens where your team already works. They include:</p>
+  <dl class="kinds">
+    <div><dt>Endpoint</dt><dd>CrowdStrike</dd><dd>SentinelOne</dd><dd>Microsoft Defender</dd></div>
+    <div><dt>SIEM</dt><dd>Splunk</dd><dd>Microsoft Sentinel</dd><dd>Elastic</dd><dd>QRadar</dd></div>
+    <div><dt>Email</dt><dd>Proofpoint</dd><dd>Mimecast</dd><dd>Defender for Office 365</dd></div>
+    <div><dt>Threat intelligence</dt><dd>OTX</dd><dd>VirusTotal</dd><dd>AbuseIPDB</dd><dd>MISP</dd></div>
+    <div><dt>Identity</dt><dd>Okta</dd><dd>Entra ID</dd></div>
+    <div><dt>Network</dt><dd>Palo Alto</dd><dd>Fortinet</dd></div>
+    <div><dt>Cloud</dt><dd>AWS</dd><dd>GCP</dd></div>
+    <div><dt>Tickets and paging</dt><dd>Jira</dd><dd>ServiceNow</dd><dd>Slack</dd><dd>Teams</dd><dd>PagerDuty</dd></div>
+  </dl>
 </section>
 
-<section class="band" id="plans">
+<section class="band raised" id="plans">
   <h2>Priced by investigation</h2>
   <dl class="prices">
-    <div><dt>Monthly</dt><dd><b>$8</b> an investigation<span>Pay as you go, with a $400 a month minimum that covers the first 50.</span></dd></div>
-    <div><dt>Annual</dt><dd><b>$7</b> an investigation<span>2,000 prepaid for the year, $14,000.</span></dd></div>
+    <div class="card"><dt>Monthly</dt><dd><b>$8</b> an investigation<span>Pay as you go, with a $400 a month minimum that covers the first 50.</span></dd></div>
+    <div class="card"><dt>Annual</dt><dd><b>$7</b> an investigation<span>2,000 prepaid for the year, $14,000.</span></dd></div>
   </dl>
-  <p class="act"><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC%20pricing">Larger volumes: talk to us.</a></p>
-  <ul class="facts">
-    <li>Unlimited users</li>
-    <li>All 25 response actions and all 35 integrations</li>
-    <li>60 days free for design partners</li>
-  </ul>
+  <p class="act"><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC%20pricing">Larger volumes: talk to us.</a><span>60 days free for design partners.</span></p>
 </section>
 
-<section class="band">
-  <h2>Talk to the founder. The first 3 to 5 design partners get 60 days free.</h2>
-  <p class="lead">Mohammad Khubaib founded DomeSOC and built its decision architecture, calibration and audit trail. Patent pending: US provisional filed.</p>
+<section class="band close">
+  <div>
+    <h2>Talk to the founder</h2>
+    <p class="lead">Mohammad Khubaib founded DomeSOC. The first 3 to 5 design partners get 60 days free.</p>
+  </div>
   <p class="act"><a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner</a><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC">founder@domesoc.com</a></p>
 </section>
 </main>
 
-<footer class="foot"><span>© 2026 DomeSOC</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/status.html">Status</a></footer>
+<footer class="foot">
+  <div><a class="logo" href="/">DomeSOC</a><p>An AI security analyst that shows its work.</p></div>
+  <nav aria-label="Product"><a href="/#how">How it works</a><a href="/#control">Control</a><a href="/#integrations">Integrations</a><a href="/#plans">Pricing</a></nav>
+  <nav aria-label="Company"><a href="/status.html">Status</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:founder@domesoc.com?subject=DomeSOC">Contact</a></nav>
+  <p class="legal">© 2026 DomeSOC. Patent pending: US provisional filed.</p>
+</footer>
 </body>
 </html>

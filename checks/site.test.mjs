@@ -14,8 +14,6 @@ const required = [
   "DomeSOC has 25 response actions",
   "35 integrations",
   "The default threshold is severity 3",
-  "Contains above your confidence threshold, up to severity 3",
-  "Fully autonomous where you allow it, with fixed safety limits.",
   "SSO is on the roadmap",
   "its tip can be sealed to S3 Object Lock when the incident is resolved",
   "It can contain threats through the tools you already run",
@@ -28,6 +26,9 @@ const required = [
   "Larger volumes: talk to us.",
   "Unlimited users",
   "Know when the AI is wrong",
+  "each is set to automatic, approval or off. Approval is the default.",
+  "10 always wait for a person",
+  "60 days free for design partners",
   "The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.",
 ];
 for (const claim of required) test(`says: ${claim}`, () => assert.ok(copy.includes(claim)));
@@ -49,7 +50,9 @@ const refused = {
   "no limits": /nothing (ever )?stops at a limit|never (stops|dropped)/i,
   "one charge per event": /one event is one investigation|repeats are free/i,
   "a charge only where the AI ran": /pay only where the AI ran/i,
-  "every mode for everyone": /all three modes|one feature set/i,
+  "every mode for everyone": /one feature set/i,
+  // The customer sets each action. There are no named modes on the page.
+  "named modes": /\bsupervised\b|\b(full |fully )?autonomous\b|\b(three|all) modes\b/i,
   "status as health": /operational|uptime|\d+(\.\d+)?%/i,
 };
 for (const [name, pattern] of Object.entries(refused))
@@ -88,7 +91,6 @@ test("the lab example's quoted words are unchanged", () => {
   const said = text(index.replace(/<sup>\d<\/sup>/g, "").replace(/<\/?mark[^>]*>/g, ""));
   for (const words of [
     "Windows Defender tampering (T1562.001) — an exclusion added for the [tunneling tool] path, positioned at the Defense Evasion kill-chain stage on a host also showing correlated malware detections.",
-    "No external threat-intel was queryable (no source IP or hash), and no execution evidence links a specific actor to the change.",
     "no confirmed lateral movement, destructive malware, or active exfiltration",
     "no actor account is causally linked to the exclusion change",
     "no process or command line tied to the tampering event was captured",
@@ -100,6 +102,9 @@ test("example figures are labelled", () => assert.ok(copy.includes("Example figu
 for (const page of pages) test(`${page} uses only the shared stylesheet`, () => {
   assert.doesNotMatch(read(page), /\sstyle=|<style/);
   assert.match(read(page), /href="site\.css"/);
+});
+test("fonts are served from this site", () => {
+  for (const page of pages) assert.doesNotMatch(read(page), /fonts\.(googleapis|gstatic)\.com/);
 });
 test("font sizes and colours come from the named scale", () => {
   const rules = read("site.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/:root\{[\s\S]*?\}/g, "");
