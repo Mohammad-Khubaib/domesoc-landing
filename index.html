@@ -2,440 +2,189 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DomeSOC — the AI SOC that proves it isn't hallucinating</title>
-<meta name="description" content="DomeSOC investigates, decides, and can contain threats through the tools you already run — and an independent gate checks the claims its AI makes against the evidence, flagging what it can't support. Calibrated to your environment, with hash-chained evidence for every incident.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomeSOC: an AI security analyst that shows its work</title>
+<meta name="description" content="DomeSOC investigates alerts from the tools you already run, shows the evidence behind each verdict, and acts only where you allow it.">
+<link rel="canonical" href="https://domesoc.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://domesoc.com/">
+<meta property="og:title" content="An AI security analyst that shows its work.">
+<meta property="og:description" content="DomeSOC investigates alerts from the tools you already run, shows the evidence behind each verdict, and acts only where you allow it.">
+<meta property="og:image" content="https://domesoc.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ── EVIDENCE LEDGER — tokens (every value derives from these) ───────────── */
-:root{
-  --ink:#16140F;          /* warm near-black page base */
-  --ink-2:#1E1B15;        /* raised ink surface */
-  --paper:#EDE7D8;        /* exhibit surface — warm bone */
-  --paper-2:#E3DCCB;      /* paper edge / inset */
-  --graphite:#3A3833;     /* text on paper */
-  --grounded:#2F7D5B;     /* VERDICT-true — only ever on a verdict */
-  --flagged:#B4531D;      /* VERDICT-unsupported — only ever on a verdict / focus */
-  --faint:#877E70;        /* mono captions, refs, rail labels */
-  --paper-rule:rgba(58,56,51,.16);
-  --ink-rule:rgba(237,231,216,.11);
-  --paper-on-ink:#E7E1D3; /* body text on ink */
-  --maxw:1080px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--ink);color:var(--paper-on-ink);
-  font-family:"IBM Plex Sans",sans-serif;font-weight:400;line-height:1.6;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-.mono{font-family:"IBM Plex Mono",monospace}
-.disp{font-family:"Fraunces",serif;font-weight:600;letter-spacing:-.01em;line-height:1.06}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--grounded);color:var(--paper)}
-
-/* ── focus = flag it (on-concept) ───────────────────────────────────────── */
-a:focus-visible,button:focus-visible{outline:2px solid var(--flagged);outline-offset:3px;border-radius:2px}
-
-/* ── shell + ledger rail ────────────────────────────────────────────────── */
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-.sec{padding:96px 0;border-top:1px solid var(--ink-rule)}
-.row{display:grid;grid-template-columns:128px 1fr;gap:44px;align-items:start}
-.rail{position:sticky;top:24px}
-.rail-label{
-  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
-  color:var(--faint);text-transform:uppercase;display:block;
-  padding-bottom:10px;border-bottom:1px solid var(--ink-rule);
-}
-.rail-num{color:var(--paper-on-ink);opacity:.5}
-
-/* ── nav ────────────────────────────────────────────────────────────────── */
-.nav{position:sticky;top:0;z-index:50;background:rgba(22,20,15,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink-rule)}
-.nav-in{max-width:var(--maxw);margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;letter-spacing:.16em}
-.brand b{color:var(--paper-on-ink)}
-.nav-r{display:flex;align-items:center;gap:22px;font-size:13px}
-.nav-r a{color:var(--faint);transition:color .15s}
-.nav-r a:hover{color:var(--paper-on-ink)}
-.nav-cta{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;border:1px solid var(--ink-rule);padding:7px 14px;border-radius:3px;color:var(--paper-on-ink)!important}
-.nav-cta:hover{background:var(--ink-2);border-color:var(--faint)}
-
-/* ── hero ───────────────────────────────────────────────────────────────── */
-.hero{padding-top:84px;padding-bottom:72px}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:26px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--faint)}
-.hero h1{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(29px,5vw,56px);line-height:1.05;letter-spacing:-.02em;color:#F3EEE2;margin-bottom:26px;overflow-wrap:break-word}
-.hero h1 em{font-style:italic;font-weight:500}  /* the single editorial flourish — hero only */
-.hero-sub{font-size:17.5px;color:var(--paper-on-ink);opacity:.82;max-width:520px;margin-bottom:34px;line-height:1.62}
-.hero-sub em{font-style:normal;color:#F3EEE2;border-bottom:1px solid var(--faint)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-/* CTAs are quiet (ink/paper) — NEVER verdict colors */
-.btn{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;padding:12px 20px;border-radius:3px;transition:all .16s;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
-.btn-fill{background:var(--paper);color:var(--ink);font-weight:600}
-.btn-fill:hover{background:#F6F1E6;transform:translateY(-1px)}
-.btn-line{background:transparent;border-color:var(--ink-rule);color:var(--paper-on-ink)}
-.btn-line:hover{border-color:var(--faint);background:var(--ink-2)}
-.btn-ghost{color:var(--faint)}
-.btn-ghost:hover{color:var(--paper-on-ink)}
-
-/* ── the exhibit card (paper inset into ink — the signature surface) ─────── */
-.exhibit{background:var(--paper);color:var(--graphite);border-radius:6px;box-shadow:0 18px 50px -20px rgba(0,0,0,.7),0 2px 0 var(--paper-2);overflow:hidden;position:relative}
-.exhibit::after{content:"";position:absolute;inset:0;border-radius:6px;border:1px solid rgba(255,255,255,.25);pointer-events:none}
-.ex-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--paper-rule)}
-.ex-title{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;color:var(--graphite);font-weight:600}
-.ex-tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--faint)}
-.claim{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--paper-rule);font-size:12.5px}
-.claim:last-of-type{border-bottom:0}
-.claim-txt{font-family:"IBM Plex Mono",monospace;color:var(--graphite);line-height:1.5}
-.claim-src{color:var(--faint)}
-.claim.flag .claim-txt{text-decoration:line-through;text-decoration-color:rgba(180,83,29,.55);color:#6B5A4A}
-.ex-foot{padding:12px 16px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);background:var(--paper-2)}
-
-/* ── VERDICT STAMP — the one bold element ───────────────────────────────── */
-.stamp{
-  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:10.5px;letter-spacing:.12em;
-  padding:3px 7px;border:1.5px solid currentColor;border-radius:2px;text-transform:uppercase;
-  display:inline-block;line-height:1.2;white-space:nowrap;
-}
-.stamp.grounded{color:var(--grounded);transform:rotate(-1.5deg)}
-.stamp.flag{color:var(--flagged);transform:rotate(1.5deg)}
-/* press-in: each claim is "graded" in sequence */
-.claim .stamp{animation:press .42s cubic-bezier(.2,.9,.3,1.2) backwards}
-.claim:nth-of-type(1) .stamp{animation-delay:.25s}
-.claim:nth-of-type(2) .stamp{animation-delay:.45s}
-.claim:nth-of-type(3) .stamp{animation-delay:.65s}
-.claim:nth-of-type(4) .stamp{animation-delay:.85s}
-.claim:nth-of-type(5) .stamp{animation-delay:1.05s}
-.claim:nth-of-type(6) .stamp{animation-delay:1.25s}
-@keyframes press{0%{opacity:0;transform:scale(1.45) rotate(0)}60%{opacity:1}100%{opacity:1}}
-.stamp.grounded{animation-name:press,none}
-/* keep final rotation after press (press ends at scale1 rot0; reapply tilt) */
-
-/* ── proof bar ──────────────────────────────────────────────────────────── */
-.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink-rule);border-bottom:1px solid var(--ink-rule)}
-.proof div{padding:22px 24px;border-left:1px solid var(--ink-rule)}
-.proof div:first-child{border-left:0}
-.proof .pk{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;color:#F3EEE2;font-weight:600}
-.proof .pv{font-size:12.5px;color:var(--faint);margin-top:5px}
-
-/* ── section type ───────────────────────────────────────────────────────── */
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:16px}
-.sec h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(23px,3vw,33px);line-height:1.12;letter-spacing:-.012em;color:#F3EEE2;margin-bottom:18px;max-width:20ch;overflow-wrap:break-word}
-.sec h2 em{font-style:normal;font-weight:600;color:#FBF7EC}  /* roman — pulled back from editorial; emphasis via tone, not italic */
-.lead{font-size:16.5px;color:var(--paper-on-ink);opacity:.82;max-width:60ch;line-height:1.66}
-.lead strong{color:#F3EEE2;font-weight:600}
-
-/* §1 grounding split */
-.g-split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:38px;align-items:start}
-.why{display:flex;flex-direction:column;gap:24px}
-.why h3{font-family:"Fraunces",serif;font-weight:600;font-size:18px;color:#F3EEE2;margin-bottom:7px}
-.why p{font-size:14px;color:var(--paper-on-ink);opacity:.78;line-height:1.6}
-
-/* §3 pipeline — the REAL ordered sequence (legit numbering) */
-.pipe{margin-top:36px;border-left:1px solid var(--ink-rule)}
-.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:20px 0 20px 24px;position:relative}
-.step::before{content:"";position:absolute;left:-4px;top:26px;width:7px;height:7px;border-radius:50%;background:var(--faint)}
-.step-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--faint);letter-spacing:.1em;padding-top:2px}
-.step h4{font-family:"Fraunces",serif;font-weight:600;font-size:17px;color:#F3EEE2;margin-bottom:5px}
-.step p{font-size:13.5px;color:var(--paper-on-ink);opacity:.76;max-width:52ch}
-.step .agents{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);margin-top:7px;letter-spacing:.02em}
-
-/* domains chips (quiet, no verdict color) */
-.domains{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.domains span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--paper-on-ink);opacity:.7;border:1px solid var(--ink-rule);padding:5px 10px;border-radius:3px}
-
-/* §4 trust — three quiet cards */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.card{border:1px solid var(--ink-rule);border-radius:5px;padding:22px;background:var(--ink-2)}
-.card .ct{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
-.card h4{font-family:"Fraunces",serif;font-weight:600;font-size:17px;color:#F3EEE2;margin-bottom:8px}
-.card p{font-size:13.5px;color:var(--paper-on-ink);opacity:.78;line-height:1.58}
-
-/* §5 integrations */
-.intg{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.intg span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--paper-on-ink);opacity:.74;border:1px solid var(--ink-rule);padding:6px 11px;border-radius:3px}
-
-/* §6 plans */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.plan{border:1px solid var(--ink-rule);border-radius:6px;padding:26px;background:var(--ink-2);display:flex;flex-direction:column}
-.plan .pn{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:14px}
-.plan .pp{font-family:"Fraunces",serif;font-weight:600;font-size:30px;color:#F3EEE2}
-.plan .pp small{font-family:"IBM Plex Sans";font-size:13px;color:var(--faint);font-weight:400}
-.plan ul{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:9px}
-.plan li{font-size:13px;color:var(--paper-on-ink);opacity:.8;padding-left:16px;position:relative}
-.plan li::before{content:"—";position:absolute;left:0;color:var(--faint)}
-.plan .vnote{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);margin-top:auto}
-
-/* §7 close */
-.close{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.founder{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--faint);line-height:1.8}
-.founder b{color:#F3EEE2}
-
-footer{border-top:1px solid var(--ink-rule);padding:34px 0;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:11.5px}
-.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-
-/* ── investigation (agents) — NEUTRAL, no verdict colors (rule 1: color = verdict only) ─ */
-.invrow{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:12px 16px;border-bottom:1px solid var(--paper-rule);font-size:12.5px;align-items:baseline}
-.invrow:last-of-type{border-bottom:0}
-.invname{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--graphite)}
-.invfind{font-family:"IBM Plex Mono",monospace;color:var(--faint);line-height:1.5;overflow-wrap:anywhere}
-.inv-skeptic{background:rgba(58,56,51,.055)}
-.inv-adv{border-top:1.5px solid var(--paper-rule)}
-/* ── calibration readout ────────────────────────────────────────────────── */
-.kvrow{display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-bottom:1px solid var(--paper-rule);font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--graphite)}
-.kvrow span:last-child{color:var(--faint)}
-/* ── enterprise strip + product shots ───────────────────────────────────── */
-.entstrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.entstrip span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--paper-on-ink);opacity:.72;border:1px solid var(--ink-rule);padding:6px 11px;border-radius:3px}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.shot{display:flex;flex-direction:column;gap:10px}
-.shot-slot{aspect-ratio:16/10;border:1px dashed var(--ink-rule);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);background:rgba(237,231,216,.02);text-align:center;padding:10px}
-.shot img{width:100%;border-radius:5px;border:1px solid var(--ink-rule);display:block}
-.shot figcaption{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint)}
-
-/* ── overflow safety: grid children must shrink + mono evidence must be able to wrap ─ */
-/* NOTE: overflow-wrap:anywhere (not break-word) is required — only `anywhere` reduces the
-   min-content size grid/flex tracks use, so long mono tokens can't force the layout wide. */
-.hero-grid>*,.row>*,.g-split>*,.close>*,.claim>*,.proof>*,.claim-txt{min-width:0}
-.claim-txt,.ex-title,.ex-foot,.pk,.rail-label,.intg span,.domains span,.step .agents,.brand,.nav-cta{overflow-wrap:anywhere}
-.pv,.lead,.step p,.card p,.hero-sub,.why p,.plan li,.founder{overflow-wrap:break-word}
-
-/* ── responsive: rail collapses inline ──────────────────────────────────── */
-@media(max-width:880px){
-  .row{grid-template-columns:1fr;gap:18px}
-  .rail{position:static}
-  .rail-label{border-bottom:0;padding-bottom:0;display:inline-block}
-  .hero{padding-top:56px;padding-bottom:56px}
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .g-split,.cards3,.plans,.close{grid-template-columns:1fr}
-  .proof{grid-template-columns:1fr}
-  .proof div{border-left:0;border-top:1px solid var(--ink-rule)}
-  .proof div:first-child{border-top:0}
-  .nav-r a:not(.nav-cta){display:none}
-  /* stack the claim (stamp ABOVE text) — kills the two-track min-content that forced the layout wide */
-  .claim{grid-template-columns:1fr;gap:6px;font-size:12px;padding:11px 13px}
-  .claim .stamp{justify-self:start}
-  .ex-head{flex-direction:column;align-items:flex-start;gap:5px} .ex-title{font-size:11px}
-  .sec{padding:60px 0}
-  .wrap{overflow:hidden}
-  .hero h1{font-size:clamp(27px,8vw,44px)}
-  .invrow{grid-template-columns:1fr;gap:3px}
-  .shots{grid-template-columns:1fr}
-  .kvrow{font-size:11.5px}
-}
-
-/* ── reduced motion: everything static + legible ────────────────────────── */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .claim .stamp{animation:none!important}
-}
-</style>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav class="nav"><div class="nav-in">
-  <a class="brand" href="#"><b>◧ DOMESOC</b></a>
-  <div class="nav-r">
-    <a href="#grounding">Grounding</a>
-    <a href="#pipeline">How it works</a>
-    <a href="#plans">Plans</a>
-    <a class="nav-cta" href="mailto:founder@domesoc.com?subject=DomeSOC">Talk to the founder</a>
-  </div>
-</div></nav>
-
-<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
-<header class="wrap hero">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow">Case file · grounded AI SOC · powered by Anthropic Claude</div>
-      <h1>The AI SOC that proves <em>it isn't hallucinating.</em></h1>
-      <p class="hero-sub">DomeSOC investigates, decides, and can contain threats through the tools you already run — and an independent gate checks the claims its AI makes against the actual evidence, flagging what it can't support and recording what it could not check. Calibrated to your environment. Every incident's evidence is hash-chained.</p>
-      <div class="cta-row">
-        <a class="btn btn-fill" href="mailto:founder@domesoc.com?subject=DomeSOC%20—%20talk%20to%20the%20founder">Talk to the founder →</a>
-        <button class="btn btn-line" onclick="document.getElementById('grounding').scrollIntoView()"><span>See how grounding works</span></button>
-        <a class="btn btn-ghost" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner ↓</a>
-      </div>
-    </div>
-
-    <!-- signature artifact: the verdict ledger -->
-    <div class="exhibit" aria-label="Decision Inspector — claim grounding">
-      <div class="ex-head"><span class="ex-title">DECISION INSPECTOR — CLAIM GROUNDING</span><span class="ex-tag">EXAMPLE</span></div>
-      <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">Brute force — 847 failed logins / 90s on CORP-WS-04 <span class="claim-src">· detection.signals</span></span></div>
-      <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">MITRE T1110 — credential access <span class="claim-src">· detection.mitre</span></span></div>
-      <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">Source 203.0.113.47 — external <span class="claim-src">· enrichment</span></span></div>
-      <div class="claim flag"><span class="stamp flag">Unsupported</span><span class="claim-txt">"Nation-state actor" — no OTX/MISP corroboration <span class="claim-src">· flagged</span></span></div>
-      <div class="claim flag"><span class="stamp flag">Unsupported</span><span class="claim-txt">"Lateral movement underway" — no adjacent-host evidence <span class="claim-src">· flagged</span></span></div>
-      <div class="ex-foot">Confidence lowered when too little of the reasoning is supported → surfaced to analyst.</div>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="/">DomeSOC</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#control">Control</a><a href="#integrations">Integrations</a><a href="#plans">Pricing</a></nav>
+  <a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply<span class="wide-only"> as design partner</span></a>
 </header>
 
-<!-- proof bar (fixed honest numbers) -->
-<div class="wrap"><div class="proof">
-  <div><div class="pk">AI claims checked against the evidence</div><div class="pv">independent grounding gate · over-claim rate measured</div></div>
-  <div><div class="pk">35 integrations</div><div class="pv">each wired to a real path</div></div>
-  <div><div class="pk">25 response actions</div><div class="pv">through your connected tools</div></div>
-</div></div>
+<main id="main">
+<section class="band hero">
+  <h1>An AI security analyst that shows its work.</h1>
+  <p class="lead">DomeSOC investigates alerts from the tools you already run, shows the evidence behind each verdict, and acts only where you allow it.</p>
+</section>
 
-<!-- ── §1 FLAGSHIP — GROUNDED, MEASURED AI ──────────────────────────────── -->
-<section class="sec" id="grounding"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Grounding</span></div>
-  <div>
-    <div class="kicker">The difference</div>
-    <h2>Most "AI SOC" tools can't tell you when their AI is <em>wrong.</em></h2>
-    <p class="lead">DomeSOC can. An independent grounding gate reads the claims from each investigation agent and the decision advisor, checks them against the detection's actual evidence, and records what it could not check. Claims it can't support are <strong>flagged</strong>, and the analyst sees exactly what's proven, what's hypothesis, and what the AI over-reached on.</p>
-
-    <div class="g-split">
-      <div class="exhibit">
-        <div class="ex-head"><span class="ex-title">UPSTREAM GATE — PER-CLAIM VERDICT</span><span class="ex-tag">EXAMPLE</span></div>
-        <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">Beaconing — periodic callback 60s ± 2s <span class="claim-src">· derived_evidence</span></span></div>
-        <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">Destination flagged malicious <span class="claim-src">· abuseipdb 92/100</span></span></div>
-        <div class="claim flag"><span class="stamp flag">Unsupported</span><span class="claim-txt">"Exfiltration in progress" — no egress volume in evidence <span class="claim-src">· flagged</span></span></div>
-        <div class="claim"><span class="stamp grounded">Grounded</span><span class="claim-txt">Skeptic rebuttal: "no maintenance window" recognized as a rebuttal, not penalized <span class="claim-src">· negation-aware</span></span></div>
-        <div class="ex-foot">3 GROUNDED · 1 UNSUPPORTED flagged · recorded per component.</div>
+<section class="band screen-band" aria-label="Lab example">
+  <div class="screen">
+    <div class="screen-top">
+      <div><h2>Defender tampering</h2><p>Splunk (Windows event log)</p></div>
+      <p class="sev"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Severity 5 of 5</p>
+      <p class="state">Waiting for a person</p>
+    </div>
+    <div class="screen-main">
+      <div class="say">
+        <h3>What the AI concluded</h3>
+        <blockquote>"Windows Defender tampering (<mark>T1562.001</mark>) — an exclusion added for the [tunneling tool] path, <mark class="no">positioned at the Defense Evasion kill-chain stage</mark> on a host also showing correlated malware detections."</blockquote>
+        <ul class="claims">
+          <li><b class="tag ok">Grounded</b><span><q>T1562.001</q> The technique is in the detection's own record.</span></li>
+          <li><b class="tag no">Unsupported</b><span><q>Defense Evasion kill-chain stage</q> No trusted structured evidence of a kill-chain progression.</span></li>
+        </ul>
       </div>
-      <div class="why">
-        <div><h3>Grades, flags, and surfaces — it doesn't hide</h3><p>The gate is independent of the AI it checks. Honest rebuttals ("no evidence of beaconing") are recognized as rebuttals, not penalized — so the flags you see are real over-reaches, not noise.</p></div>
-        <div><h3>We measure our own over-claim rate</h3><p>Every flagged claim is recorded per component, so we can measure it.</p></div>
-        <div><h3>So you can trust the calls that matter</h3><p>When the AI recommends isolating a host, you can see which claims are evidence-backed and which were flagged — before you act on it.</p></div>
+      <div class="side">
+        <h3>Evidence gathered</h3>
+        <ul class="ev">
+          <li><span>Defender exclusion added, Windows EventID 5007</span><small>Splunk</small></li>
+          <li><span>No change-approval record on file</span><small>Authorization records</small></li>
+          <li><span>10 correlated detections on the host in the last hour</span><small>DomeSOC correlation</small></li>
+        </ul>
+        <h3>Recommended</h3>
+        <ul class="chips"><li>Open incident</li><li>Notify</li><li>Snapshot host</li><li>Open ticket</li></ul>
       </div>
     </div>
+    <div class="held">
+      <h3>Held back by the AI, with its reasons</h3>
+      <dl>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Isolate host</dt><dd>"no confirmed lateral movement, destructive malware, or active exfiltration"</dd></div>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Disable account</dt><dd>"no actor account is causally linked to the exclusion change"</dd></div>
+        <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>Kill process</dt><dd>"no process or command line tied to the tampering event was captured"</dd></div>
+      </dl>
+    </div>
   </div>
-</div></div></section>
+  <p class="note">Lab example: a real investigation of a test event in our own lab, with one path and one tool name replaced. Not customer data.</p>
+</section>
 
-<!-- ── §2 MULTI-AGENT INVESTIGATION (anti-"wrapper" depth) ─────────────────── -->
-<section class="sec"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Investigation</span></div>
+<section class="band raised" id="how">
+  <h2>From alert to response in four stages</h2>
+  <p class="lead">Three specialists investigate in parallel while a skeptic argues the harmless explanation.</p>
+  <ol class="flow">
+    <li class="stage">
+      <h3>Investigate</h3>
+      <ul class="nodes">
+        <li><b>Threat Hunter</b>Known techniques</li>
+        <li><b>Intel Analyst</b>Reputation</li>
+        <li><b>Forensics</b>Blast radius</li>
+        <li><b>Skeptic</b>The harmless case</li>
+      </ul>
+      <p>Runs at or above your severity threshold. The default threshold is severity 3.</p>
+    </li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 50C50 50 30 200 80 200M0 150C40 150 40 200 80 200M0 250C40 250 40 200 80 200M0 350C50 350 30 200 80 200"/></svg></li>
+    <li class="stage one"><h3>Decide</h3><p class="node"><b>Advisor</b>Weighs all four and makes one recommendation</p></li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 200H80"/></svg></li>
+    <li class="stage one"><h3>Check</h3><p class="node lit"><b>Evidence gate</b>Flags unsupported claims before you see the decision</p></li>
+    <li class="join" aria-hidden="true"><svg viewBox="0 0 80 400" preserveAspectRatio="none"><path d="M0 200H80"/></svg></li>
+    <li class="stage one"><h3>Respond</h3><p class="node"><b>Your tools</b>It can contain threats through the tools you already run</p></li>
+  </ol>
+</section>
+
+<section class="band" id="claims">
+  <h2>The AI's claims are checked against the evidence</h2>
+  <p class="lead">A separate gate reads the agents' and the advisor's claims, and shows you how each one came out.</p>
+  <figure>
+    <figcaption>Know when the AI is wrong</figcaption>
+    <ul class="states">
+      <li><div class="duo"><span class="solid">Claim</span><i>=</i><span class="solid">Evidence</span></div><b>Grounded</b>The evidence supports it.</li>
+      <li><div class="duo"><span class="tint">Claim</span><i></i><span class="gap">Evidence</span></div><b>Unsupported</b>Nothing backs it. It stays visible, flagged.</li>
+      <li><div class="duo"><span class="tint">Claim</span><i>≠</i><span class="solid">Evidence</span></div><b>Contradicted</b>The evidence says otherwise.</li>
+      <li><div class="duo"><span class="gap">Claim</span><i>?</i><span class="gap">Evidence</span></div><b>Not checkable</b>Nothing to test, and it says so.</li>
+    </ul>
+  </figure>
+</section>
+
+<section class="band raised" id="control">
+  <h2>You decide what the AI may do alone</h2>
+  <p class="lead">DomeSOC has 25 response actions, and each is set to automatic, approval or off. Approval is the default.</p>
+  <div class="split">
+    <div class="card">
+      <h3><span class="num">15</span>can run on their own, if you allow them</h3>
+      <ul class="chips"><li>Notify</li><li>Block IP</li><li>Block sender</li><li>Quarantine file</li><li>Disable account</li><li>Revoke session</li><li>Force MFA</li><li>Snapshot host</li><li>Collect memory dump</li><li>Submit to sandbox</li><li>Enrich file hash</li><li>Jira ticket</li><li>ServiceNow ticket</li><li>PagerDuty</li><li>Teams</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">10</span>always wait for a person</h3>
+      <ul class="chips locked"><li>Isolate host</li><li>Segment network</li><li>Block domain</li><li>Block URL</li><li>DNS sinkhole</li><li>Kill process</li><li>Reset password</li><li>Remove from group</li><li>Revoke cloud credentials</li><li>Disable cloud instance</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band pair">
   <div>
-    <div class="kicker">Not a chatbot over your alerts</div>
-    <h2>Every detection at or above your severity threshold is worked by a <em>team</em> — then graded.</h2>
-    <p class="lead">Three specialists investigate each of those detections in parallel, plus a devil's-advocate whose only job is to argue the benign case so nothing goes unchallenged. Their findings feed the decision advisor — and then the grounding gate checks the claims they made against the evidence.</p>
-    <div class="exhibit" style="margin-top:30px">
-      <div class="ex-head"><span class="ex-title">INVESTIGATION — 3 SPECIALISTS + SKEPTIC · PARALLEL</span><span class="ex-tag">SEV ≥ 3 BY DEFAULT</span></div>
-      <div class="invrow"><span class="invname">Threat Hunter</span><span class="invfind">Behavior → TTPs · kill-chain stage</span></div>
-      <div class="invrow"><span class="invname">Intel Analyst</span><span class="invfind">Attribution + IOC reputation — only where MISP / OTX / VirusTotal confirms</span></div>
-      <div class="invrow"><span class="invname">Forensics</span><span class="invfind">Blast-radius + evidence-preservation priority</span></div>
-      <div class="invrow inv-skeptic"><span class="invname">Skeptic ⚖</span><span class="invfind">Devil's advocate — argues the strongest benign / alternative case</span></div>
-      <div class="invrow inv-adv"><span class="invname">Advisor</span><span class="invfind">Weighs all four + per-tenant calibration into one recommendation, with a written rationale</span></div>
-      <div class="ex-foot">Then their claims are checked by the upstream gate — the Skeptic's rebuttals recognized as rebuttals, not penalized.</div>
-    </div>
+    <h2>It learns what's normal for you</h2>
+    <p class="lead">Your analysts' approve and dismiss decisions build a false-positive profile for your organization alone.</p>
   </div>
-</div></div></section>
+  <figure class="card">
+    <svg class="dots" viewBox="0 0 380 160" role="img" aria-label="38 alerts reviewed, 11 of them dismissed as false positives"><rect class="hot" x="2" y="2" width="30" height="30" rx="5"/><rect class="hot" x="40" y="2" width="30" height="30" rx="5"/><rect class="hot" x="78" y="2" width="30" height="30" rx="5"/><rect class="hot" x="116" y="2" width="30" height="30" rx="5"/><rect class="hot" x="154" y="2" width="30" height="30" rx="5"/><rect class="hot" x="192" y="2" width="30" height="30" rx="5"/><rect class="hot" x="230" y="2" width="30" height="30" rx="5"/><rect class="hot" x="268" y="2" width="30" height="30" rx="5"/><rect class="hot" x="306" y="2" width="30" height="30" rx="5"/><rect class="hot" x="344" y="2" width="30" height="30" rx="5"/><rect class="hot" x="2" y="42" width="30" height="30" rx="5"/><rect x="40" y="42" width="30" height="30" rx="5"/><rect x="78" y="42" width="30" height="30" rx="5"/><rect x="116" y="42" width="30" height="30" rx="5"/><rect x="154" y="42" width="30" height="30" rx="5"/><rect x="192" y="42" width="30" height="30" rx="5"/><rect x="230" y="42" width="30" height="30" rx="5"/><rect x="268" y="42" width="30" height="30" rx="5"/><rect x="306" y="42" width="30" height="30" rx="5"/><rect x="344" y="42" width="30" height="30" rx="5"/><rect x="2" y="82" width="30" height="30" rx="5"/><rect x="40" y="82" width="30" height="30" rx="5"/><rect x="78" y="82" width="30" height="30" rx="5"/><rect x="116" y="82" width="30" height="30" rx="5"/><rect x="154" y="82" width="30" height="30" rx="5"/><rect x="192" y="82" width="30" height="30" rx="5"/><rect x="230" y="82" width="30" height="30" rx="5"/><rect x="268" y="82" width="30" height="30" rx="5"/><rect x="306" y="82" width="30" height="30" rx="5"/><rect x="344" y="82" width="30" height="30" rx="5"/><rect x="2" y="122" width="30" height="30" rx="5"/><rect x="40" y="122" width="30" height="30" rx="5"/><rect x="78" y="122" width="30" height="30" rx="5"/><rect x="116" y="122" width="30" height="30" rx="5"/><rect x="154" y="122" width="30" height="30" rx="5"/><rect x="192" y="122" width="30" height="30" rx="5"/><rect x="230" y="122" width="30" height="30" rx="5"/><rect x="268" y="122" width="30" height="30" rx="5"/></svg>
+    <p class="legend"><span><b>38</b> alerts reviewed</span><span><b class="hot">11</b> dismissed as false positives</span></p>
+    <figcaption class="note">Example figures, not customer data.</figcaption>
+  </figure>
+</section>
 
-<!-- ── §3 CALIBRATION ───────────────────────────────────────────────────── -->
-<section class="sec"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Calibration</span></div>
+<section class="band raised">
+  <h2>Built to be audited</h2>
+  <p class="lead">Every incident's evidence is hash-chained, and its tip can be sealed to S3 Object Lock when the incident is resolved.</p>
+  <ol class="chain">
+    <li>Incident opened</li><li>Decision</li><li>Approval</li><li>Action</li><li class="seal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9z"/></svg>S3 Object Lock</li>
+  </ol>
+  <dl class="trio">
+    <div><dt>Access</dt><dd>Unlimited users, tenant isolation, roles and MFA. SSO is on the roadmap.</dd></div>
+    <div><dt>Explanations</dt><dd>Every detection the AI investigates gets a written assessment.</dd></div>
+    <div><dt>Throughput</dt><dd>The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="integrations">
+  <h2>35 integrations with the tools you already run</h2>
+  <p class="lead">Response happens where your team already works. They include:</p>
+  <dl class="kinds">
+    <div><dt>Endpoint</dt><dd>CrowdStrike</dd><dd>SentinelOne</dd><dd>Microsoft Defender</dd></div>
+    <div><dt>SIEM</dt><dd>Splunk</dd><dd>Microsoft Sentinel</dd><dd>Elastic</dd><dd>QRadar</dd></div>
+    <div><dt>Email</dt><dd>Proofpoint</dd><dd>Mimecast</dd><dd>Defender for Office 365</dd></div>
+    <div><dt>Threat intelligence</dt><dd>OTX</dd><dd>VirusTotal</dd><dd>AbuseIPDB</dd><dd>MISP</dd></div>
+    <div><dt>Identity</dt><dd>Okta</dd><dd>Entra ID</dd></div>
+    <div><dt>Network</dt><dd>Palo Alto</dd><dd>Fortinet</dd></div>
+    <div><dt>Cloud</dt><dd>AWS</dd><dd>GCP</dd></div>
+    <div><dt>Tickets and paging</dt><dd>Jira</dd><dd>ServiceNow</dd><dd>Slack</dd><dd>Teams</dd><dd>PagerDuty</dd></div>
+  </dl>
+</section>
+
+<section class="band raised" id="plans">
+  <h2>Priced by investigation</h2>
+  <dl class="prices">
+    <div class="card"><dt>Monthly</dt><dd><b>$8</b> an investigation<span>Pay as you go, with a $400 a month minimum that covers the first 50.</span></dd></div>
+    <div class="card"><dt>Annual</dt><dd><b>$7</b> an investigation<span>2,000 prepaid for the year, $14,000.</span></dd></div>
+  </dl>
+  <p class="act"><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC%20pricing">Larger volumes: talk to us.</a><span>60 days free for design partners.</span></p>
+</section>
+
+<section class="band close">
   <div>
-    <div class="kicker">The moat</div>
-    <h2>Threat intel says what attackers do in general. Calibration learns what's normal for <em>you.</em></h2>
-    <p class="lead">Your analysts' approve / dismiss decisions feed a <strong>per-tenant</strong> false-positive profile and entity reputation. The AI gets more precise on <em>your</em> environment — your noisy entities, your assets, your patterns. It's a mechanism that compounds with use, not a number we ask you to take on faith.</p>
-    <div class="exhibit" style="margin-top:26px;max-width:540px">
-      <div class="ex-head"><span class="ex-title">PER-TENANT CALIBRATION — THIS ENVIRONMENT</span><span class="ex-tag">EXAMPLE</span></div>
-      <div class="kvrow"><span>reviewed alerts</span><span>38</span></div>
-      <div class="kvrow"><span>dismissed as false-positive</span><span>11</span></div>
-      <div class="kvrow"><span>entity 10.20.1.77 reputation</span><span>down-weighted ↓</span></div>
-      <div class="ex-foot">FP profile from reviewed alerts · this environment only — not a benign-traffic rate.</div>
-    </div>
+    <h2>Talk to the founder</h2>
+    <p class="lead">Mohammad Khubaib founded DomeSOC. The first 3 to 5 design partners get 60 days free.</p>
   </div>
-</div></div></section>
+  <p class="act"><a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner</a><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC">founder@domesoc.com</a></p>
+</section>
+</main>
 
-<!-- ── §3 REAL DEPTH — THE PIPELINE (real ordered sequence) ─────────────── -->
-<section class="sec" id="pipeline"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Sequence · Pipeline</span></div>
-  <div>
-    <div class="kicker">The loop, end to end</div>
-    <h2>Ingest to response — a full investigate → decide → ground → respond loop.</h2>
-    <div class="pipe">
-      <div class="step"><div class="step-n">01</div><div><h4>Investigate</h4><p>Three specialist agents work the detection in parallel — plus a devil's-advocate that argues the benign case so nothing goes unchallenged.</p><div class="agents">Threat Hunter · Intel Analyst · Forensics · Skeptic</div></div></div>
-      <div class="step"><div class="step-n">02</div><div><h4>Decide</h4><p>A decision advisor weighs the evidence, the per-tenant calibration, and the kill-chain context into a single recommendation with a written rationale.</p></div></div>
-      <div class="step"><div class="step-n">03</div><div><h4>Ground</h4><p>The claims — agents' and advisor's — are checked against the evidence. Unsupported claims are flagged before the decision is shown.</p></div></div>
-      <div class="step"><div class="step-n">04</div><div><h4>Respond</h4><p>On your approval, or autonomously by your policy, DomeSOC can contain threats through the tools you already run.</p>
-        <div class="domains"><span>Endpoint</span><span>Identity</span><span>Network</span><span>Email</span><span>Cloud</span><span>Ticketing</span><span>Intel</span></div></div></div>
-    </div>
-  </div>
-</div></div></section>
-
-<!-- ── §4 TRUST & CONTROL ───────────────────────────────────────────────── -->
-<section class="sec"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Controls</span></div>
-  <div>
-    <div class="kicker">Trust &amp; control</div>
-    <h2>Built to be audited — and to keep a human in the loop until you say otherwise.</h2>
-    <div class="cards3">
-      <div class="card"><div class="ct">Tamper-evident</div><h4>WORM evidence</h4><p>Every incident's evidence is hash-chained, and its tip can be sealed to S3 Object Lock when the incident is resolved.</p></div>
-      <div class="card"><div class="ct">Per-action</div><h4>Autonomy you dial</h4><p>Three modes for your organisation — recommend-only, autonomous-above-threshold, full-autonomous — and auto, approval or off for each response action.</p></div>
-      <div class="card"><div class="ct">No black box</div><h4>Explained decisions</h4><p>Every detection the AI investigates gets a written assessment; every action a plain-English reason, with the graded claims behind it.</p></div>
-    </div>
-    <div class="entstrip">
-      <span>Multi-tenant isolation · ADR-001</span><span>Role-based access</span><span>MFA · SSO on the roadmap</span><span>The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.</span>
-    </div>
-  </div>
-</div></div></section>
-
-<!-- PRODUCT STRIP removed for launch (no placeholder slots — empty reads broken). Optional later:
-     a synthetic Evidence-Ledger panel of a REAL view (e.g. incident + WORM seal), same honest approach
-     as the hero ledger — NOT a fabricated screenshot. .shots/.shot/.shot-slot CSS kept for that reuse. -->
-
-<!-- ── §5 INTEGRATIONS ──────────────────────────────────────────────────── -->
-<section class="sec"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Integrations</span></div>
-  <div>
-    <div class="kicker">Plugs into your stack</div>
-    <h2>35 integrations — they fire through tools you already run.</h2>
-    <p class="lead">Response executes where your team already works. Each one is wired to a real path — not a logo on a grid.</p>
-    <div class="intg">
-      <span>CrowdStrike</span><span>SentinelOne</span><span>MS Defender</span><span>Okta</span><span>Entra ID</span><span>Palo Alto</span><span>Fortinet</span><span>AWS</span><span>GCP</span><span>Splunk</span><span>MS Sentinel</span><span>Elastic</span><span>QRadar</span><span>Proofpoint</span><span>Mimecast</span><span>Defender for O365</span><span>Jira</span><span>ServiceNow</span><span>Slack</span><span>Teams</span><span>PagerDuty</span>
-    </div>
-    <div class="intg" style="margin-top:10px"><span>OTX</span><span>VirusTotal</span><span>AbuseIPDB</span><span>MISP</span><span>threat-intel feeds</span></div>
-  </div>
-</div></div></section>
-
-<!-- ── §6 PLANS ─────────────────────────────────────────────────────────── -->
-<section class="sec" id="plans"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Plans</span></div>
-  <div>
-    <div class="kicker">Augment your team, not your budget</div>
-    <h2>DomeSOC Autonomous starts at $2,500/mo.</h2>
-    <div class="plans">
-      <div class="plan"><div class="pn">Supervised</div><div class="pp">$1,000<small>/mo</small></div><ul><li>AI recommends; humans approve</li><li>Unlimited users</li><li>Up to 500 detections / mo</li></ul></div>
-      <div class="plan"><div class="pn">Autonomous</div><div class="pp">$2,500<small>/mo</small></div><ul><li>Contains above your confidence threshold, up to severity 3</li><li>Per-action autonomy granularity</li><li>Unlimited events / day</li></ul></div>
-      <div class="plan"><div class="pn">Full Autonomous</div><div class="pp">$15,000<small>/mo</small></div><ul><li>Fully autonomous where you allow it, with fixed safety limits.</li><li>All features unlocked</li></ul><div class="vnote">In validation with design partners</div></div>
-    </div>
-  </div>
-</div></div></section>
-
-<!-- ── §7 CLOSE ─────────────────────────────────────────────────────────── -->
-<section class="sec"><div class="wrap"><div class="row">
-  <div class="rail"><span class="rail-label">Exhibit · Founder</span></div>
-  <div class="close">
-    <div>
-      <div class="kicker">Built deliberately</div>
-      <h2>Talk to the founder. First 3–5 design partners get 60-day trials.</h2>
-    </div>
-    <div>
-      <div class="cta-row" style="margin-bottom:24px">
-        <a class="btn btn-fill" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Talk to the founder →</a>
-        <a class="btn btn-line" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner</a>
-      </div>
-      <p class="founder"><b>Mohammad Khubaib</b> — Founder<br>Autonomous decision architecture · per-tenant calibration<br>forensic-grade audit preservation<br><span style="opacity:.7">Patent pending — US provisional filed</span></p>
-    </div>
-  </div>
-</div></div></section>
-
-<footer><div class="wrap foot-in">
-  <span>◧ DOMESOC · grounded AI SOC</span>
-  <span>investigate · decide · ground · respond</span>
-  <span>© 2026 · <a href="/privacy.html">privacy</a> · <a href="/terms.html">terms</a> · <a href="/status.html">status</a></span>
-</div></footer>
-
-<script>
-/* re-apply the stamp tilt after the press-in keyframe settles (keyframe ends at rot0) */
-document.querySelectorAll('.stamp.grounded').forEach(function(s){s.addEventListener('animationend',function(){s.style.transform='rotate(-1.5deg)'})});
-document.querySelectorAll('.stamp.flag').forEach(function(s){s.addEventListener('animationend',function(){s.style.transform='rotate(1.5deg)'})});
-</script>
+<footer class="foot">
+  <div><a class="logo" href="/">DomeSOC</a><p>An AI security analyst that shows its work.</p></div>
+  <nav aria-label="Product"><a href="/#how">How it works</a><a href="/#control">Control</a><a href="/#integrations">Integrations</a><a href="/#plans">Pricing</a></nav>
+  <nav aria-label="Company"><a href="/status.html">Status</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:founder@domesoc.com?subject=DomeSOC">Contact</a></nav>
+  <p class="legal">© 2026 DomeSOC. Patent pending: US provisional filed.</p>
+</footer>
 </body>
 </html>
