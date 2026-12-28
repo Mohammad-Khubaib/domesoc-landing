@@ -49,8 +49,12 @@ ul,ol{list-style:none;padding:0}
 mark{background:none;color:inherit}
 mark.no{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .report sup{font:400 var(--small)/1 var(--sans);margin-left:3px;color:var(--muted)}
-.report ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s4);margin-top:var(--s4);color:var(--muted)}
-.report li{display:grid;grid-template-columns:24px minmax(0,1fr)}
+.alert{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-bottom:var(--s2)}
+.alert span{color:var(--muted)}
+.basis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s4);margin-top:var(--s4);color:var(--muted)}
+.basis h2{font:700 var(--body)/1.6 var(--sans);letter-spacing:0;color:var(--text);margin-bottom:var(--s1)}
+.basis li{padding:4px 0}
+.report ol li{display:grid;grid-template-columns:24px minmax(0,1fr)}
 .panel .note{margin-top:var(--s3)}
 
 /* quiet rows: a name on the left, what it means on the right */
@@ -102,7 +106,7 @@ mark.no{color:var(--accent);text-decoration:underline;text-decoration-thickness:
 @media(max-width:860px){
   .band{padding-block:var(--s5)}
   .hero{padding-block:var(--s3) var(--s4)}
-  .report ol,.pair,.split,.prices{grid-template-columns:minmax(0,1fr)}
+  .basis,.pair,.split,.prices{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
   .rows>div{grid-template-columns:minmax(0,1fr)}

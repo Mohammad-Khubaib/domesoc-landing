@@ -27,6 +27,7 @@ const required = [
   "2,000 prepaid for the year, $14,000",
   "One event is one investigation",
   "You pay only where the AI ran.",
+  "Larger volumes: talk to us.",
   "Unlimited users",
   "Know when the AI is wrong",
   "The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.",
@@ -78,7 +79,11 @@ test("the action board puts every action on the side the code puts it", () => {
   assert.match(halves[1], /always wait for a person/);
 });
 
-test("every example is labelled", () => assert.equal(copy.match(/Example (assessment|figures), not customer data\./g)?.length, 2));
+// The investigation on the first screen is real, from the lab tenant, with names replaced. It is never written by hand.
+const labLabel = "Lab example: a real investigation, with names, addresses and paths replaced. Not customer data.";
+test("the investigation on the first screen is a labelled lab example", () => assert.ok(copy.includes(labLabel)));
+test("no placeholder is left on the page", () => assert.doesNotMatch(index, /placeholder/i));
+test("example figures are labelled", () => assert.ok(copy.includes("Example figures, not customer data.")));
 
 for (const page of pages) test(`${page} uses only the shared stylesheet`, () => {
   assert.doesNotMatch(read(page), /\sstyle=|<style/);
