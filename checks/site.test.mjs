@@ -16,10 +16,18 @@ const required = [
   "The default threshold is severity 3",
   "Contains above your confidence threshold, up to severity 3",
   "Fully autonomous where you allow it, with fixed safety limits.",
-  "Unlimited users",
   "SSO is on the roadmap",
   "its tip can be sealed to S3 Object Lock when the incident is resolved",
   "It can contain threats through the tools you already run",
+  "An AI security analyst that shows its work.",
+  "acts only where you allow it",
+  "$8 an investigation",
+  "$400 a month minimum that covers the first 50",
+  "$7 an investigation",
+  "2,000 prepaid for the year, $14,000",
+  "One event is one investigation",
+  "You pay only where the AI ran.",
+  "Unlimited users",
   "Know when the AI is wrong",
   "The detection stage benchmarks at about 150,000 events per second per core. AI analysis and database writes set the real ceiling.",
 ];
@@ -35,6 +43,9 @@ const refused = {
   "every action sealed": /every action (is )?sealed|tamper-proof|immutable/i,
   "a load test nobody ran": /load[- ]?tested/i,
   "what other vendors' tools do": /most (ai )?(security )?(tools|vendors|products)/i,
+  "the old plan tiers": /\$1,000\b|\$2,500\b|\$15,000\b|detections a month/i,
+  // Alerts under the severity threshold get no specialist investigation, and this page says so.
+  "every alert investigated": /investigates every alert|every alert is/i,
   "status as health": /operational|uptime|\d+(\.\d+)?%/i,
 };
 for (const [name, pattern] of Object.entries(refused))
