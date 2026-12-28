@@ -22,29 +22,30 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="/">DomeSOC</a>
-  <nav aria-label="Main"><a href="#claims">Claims</a><a href="#how">How it works</a><a href="#control">Control</a><a href="#plans">Plans</a></nav>
+  <nav aria-label="Main"><a href="#claims">Claims</a><a href="#how">How it works</a><a href="#control">Control</a><a href="#plans">Pricing</a></nav>
 </header>
 
 <main id="main">
 <section class="band">
   <h1>Read what the AI found. See what it can't prove.</h1>
   <p class="lead">DomeSOC is an AI security operations center. It investigates your alerts, writes up its reasoning, and flags the claims it couldn't support. It can contain threats through the tools you already run.</p>
-  <div class="report">
-    <blockquote>The account on CORP-WS-04 was hit by a <mark>brute-force attack with 847 failed logins in 90 seconds</mark><sup>1</sup>. The source address is <mark>external</mark><sup>2</sup>. <mark class="no">A nation-state actor is likely responsible</mark><sup>3</sup> and <mark class="no">lateral movement is underway</mark><sup>4</sup>.</blockquote>
-    <div>
-      <ol>
-        <li class="yes"><b>1</b><span><strong>Grounded.</strong> The failed logins are in the detection's signals.</span></li>
-        <li class="yes"><b>2</b><span><strong>Grounded.</strong> Address enrichment confirms it.</span></li>
-        <li class="no"><b>3</b><span><strong>Unsupported.</strong> No threat-intelligence source backs it.</span></li>
-        <li class="no"><b>4</b><span><strong>Unsupported.</strong> No evidence on any other host.</span></li>
-      </ol>
-      <p class="note">Example assessment, not customer data.</p>
-    </div>
-  </div>
   <p class="act"><a class="cta" href="mailto:founder@domesoc.com?subject=DomeSOC%20design%20partner">Apply as design partner</a><a class="link" href="mailto:founder@domesoc.com?subject=DomeSOC">founder@domesoc.com</a></p>
 </section>
 
-<section class="band tint" id="claims">
+<section class="band" aria-label="Example assessment">
+  <div class="panel report">
+    <blockquote>The account on CORP-WS-04 was hit by a <mark>brute-force attack with 847 failed logins in 90 seconds</mark><sup>1</sup>. The source address is <mark>external</mark><sup>2</sup>. <mark class="no">A nation-state actor is likely responsible</mark><sup>3</sup> and <mark class="no">lateral movement is underway</mark><sup>4</sup>.</blockquote>
+    <ol>
+      <li><b>1</b><span>Grounded. The failed logins are in the detection's signals.</span></li>
+      <li><b>2</b><span>Grounded. Address enrichment confirms it.</span></li>
+      <li><b>3</b><span>Unsupported. No threat-intelligence source backs it.</span></li>
+      <li><b>4</b><span>Unsupported. No evidence on any other host.</span></li>
+    </ol>
+    <p class="note">Example assessment, not customer data.</p>
+  </div>
+</section>
+
+<section class="band" id="claims">
   <h2>Know when the AI is wrong</h2>
   <p class="lead">An independent gate reads the claims from each investigation agent and the decision advisor, and checks them against the detection's evidence. The analyst sees how each one came out.</p>
   <dl class="rows">
@@ -72,21 +73,24 @@
   </dl>
 </section>
 
-<section id="control">
-  <div class="band">
-    <h2>You decide what the AI may do alone</h2>
-    <p class="lead">DomeSOC has 25 response actions, and each is set to automatic, approval or off. Some never run without a person, whatever you set.</p>
-  </div>
+<section class="band" id="control">
+  <h2>You decide what the AI may do alone</h2>
+  <p class="lead">DomeSOC has 25 response actions, and each is set to automatic, approval or off. Some never run without a person, whatever you set.</p>
   <div class="split">
     <div>
       <h3><span class="num">15</span>can run on their own, if you allow them</h3>
-      <ul class="tags"><li>Notify</li><li>Block IP</li><li>Block sender</li><li>Quarantine file</li><li>Disable account</li><li>Revoke session</li><li>Force MFA</li><li>Snapshot host</li><li>Collect memory dump</li><li>Submit to sandbox</li><li>Enrich file hash</li><li>Jira ticket</li><li>ServiceNow ticket</li><li>PagerDuty</li><li>Teams</li></ul>
+      <ul class="names"><li>Notify</li><li>Block IP</li><li>Block sender</li><li>Quarantine file</li><li>Disable account</li><li>Revoke session</li><li>Force MFA</li><li>Snapshot host</li><li>Collect memory dump</li><li>Submit to sandbox</li><li>Enrich file hash</li><li>Jira ticket</li><li>ServiceNow ticket</li><li>PagerDuty</li><li>Teams</li></ul>
     </div>
     <div>
       <h3><span class="num">10</span>always wait for a person</h3>
-      <ul class="tags"><li>Isolate host</li><li>Segment network</li><li>Block domain</li><li>Block URL</li><li>DNS sinkhole</li><li>Kill process</li><li>Reset password</li><li>Remove from group</li><li>Revoke cloud credentials</li><li>Disable cloud instance</li></ul>
+      <ul class="names"><li>Isolate host</li><li>Segment network</li><li>Block domain</li><li>Block URL</li><li>DNS sinkhole</li><li>Kill process</li><li>Reset password</li><li>Remove from group</li><li>Revoke cloud credentials</li><li>Disable cloud instance</li></ul>
     </div>
   </div>
+  <dl class="rows">
+    <div><dt>Supervised</dt><dd>AI recommends; humans approve.</dd></div>
+    <div><dt>Autonomous</dt><dd>Contains above your confidence threshold, up to severity 3.</dd></div>
+    <div><dt>Full Autonomous</dt><dd>Fully autonomous where you allow it, with fixed safety limits. In validation with design partners.</dd></div>
+  </dl>
 </section>
 
 <section class="band">
@@ -95,7 +99,7 @@
       <h2>It learns what's normal for you</h2>
       <p class="lead">Threat intelligence says what attackers do in general. Your analysts' approve and dismiss decisions build a false-positive profile and entity reputation for your organization alone.</p>
     </div>
-    <div class="sheet tint">
+    <div class="sheet panel">
       <h3>Calibration for one organization</h3>
       <dl>
         <div><dt>Alerts reviewed</dt><dd>38</dd></div>
@@ -107,7 +111,7 @@
   </div>
 </section>
 
-<section class="band tint">
+<section class="band">
   <h2>Built to be audited</h2>
   <dl class="rows">
     <div><dt>Evidence</dt><dd>Every incident's evidence is hash-chained, and its tip can be sealed to S3 Object Lock when the incident is resolved.</dd></div>
@@ -120,15 +124,14 @@
 <section class="band">
   <h2>35 integrations with the tools you already run</h2>
   <p class="lead">Response happens where your team already works. Each one is wired to a real path, not a logo on a grid. They include:</p>
-  <ul class="tags"><li>CrowdStrike</li><li>SentinelOne</li><li>Microsoft Defender</li><li>Okta</li><li>Entra ID</li><li>Palo Alto</li><li>Fortinet</li><li>AWS</li><li>GCP</li><li>Splunk</li><li>Microsoft Sentinel</li><li>Elastic</li><li>QRadar</li><li>Proofpoint</li><li>Mimecast</li><li>Defender for Office 365</li><li>Jira</li><li>ServiceNow</li><li>Slack</li><li>Teams</li><li>PagerDuty</li><li>OTX</li><li>VirusTotal</li><li>AbuseIPDB</li><li>MISP</li></ul>
+  <ul class="names wide"><li>CrowdStrike</li><li>SentinelOne</li><li>Microsoft Defender</li><li>Okta</li><li>Entra ID</li><li>Palo Alto</li><li>Fortinet</li><li>AWS</li><li>GCP</li><li>Splunk</li><li>Microsoft Sentinel</li><li>Elastic</li><li>QRadar</li><li>Proofpoint</li><li>Mimecast</li><li>Defender for Office 365</li><li>Jira</li><li>ServiceNow</li><li>Slack</li><li>Teams</li><li>PagerDuty</li><li>OTX</li><li>VirusTotal</li><li>AbuseIPDB</li><li>MISP</li></ul>
 </section>
 
-<section class="band tint" id="plans">
-  <h2>Plans</h2>
-  <div class="plans">
-    <div><h3>Supervised</h3><p class="price">$1,000<small> a month</small></p><ul><li>AI recommends; humans approve</li><li>Unlimited users</li><li>Up to 500 detections a month</li></ul></div>
-    <div><h3>Autonomous</h3><p class="price">$2,500<small> a month</small></p><ul><li>Contains above your confidence threshold, up to severity 3</li><li>Autonomy set for each action</li><li>Unlimited events a day</li></ul></div>
-    <div><h3>Full Autonomous</h3><p class="price">$15,000<small> a month</small></p><ul><li>Fully autonomous where you allow it, with fixed safety limits.</li><li>All features unlocked</li></ul><p class="note">In validation with design partners</p></div>
+<section class="band" id="plans">
+  <h2>One feature set for everyone</h2>
+  <div class="plan">
+    <p class="price">Priced by investigation</p>
+    <ul><li>Supervised, Autonomous and Full Autonomous modes</li><li>All 25 response actions</li><li>All 35 integrations</li><li>Unlimited users</li></ul>
   </div>
 </section>
 
